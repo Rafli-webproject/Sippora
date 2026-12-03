@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:go_router/go_router.dart'; // Tambahkan ini untuk navigasi nanti
 import '../../core/theme/app_colors.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -16,18 +17,22 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
     // Timer untuk pindah ke halaman Login setelah 3 detik
     Timer(const Duration(seconds: 3), () {
-      // Nanti kita arahkan ke '/login' menggunakan GoRouter
-      print("Waktu habis, harusnya pindah ke Login");
+      if (mounted) {
+        context.go('/login'); // Pindah ke Login (GoRouter)
+      }
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    // Menghitung tinggi layar untuk responsivitas posisi teks
+    final screenHeight = MediaQuery.of(context).size.height;
+
     return Scaffold(
       backgroundColor: AppColors.background,
       body: Stack(
         children: [
-          // 1. Background Image (Memenuhi Layar)
+          // 1. Background Image
           Positioned.fill(
             child: Image.asset(
               'assets/images/splash_screen.png',
@@ -35,40 +40,37 @@ class _SplashScreenState extends State<SplashScreen> {
             ),
           ),
           
-          // 2. Logo & Judul di Bagian Atas (Sesuai Referensi)
-          Align(
-            alignment: Alignment.topCenter,
-            child: Padding(
-              padding: const EdgeInsets.only(top: 120.0), // Jarak dari atas layar
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // Icon Gelas Warna Hijau
-                  const Icon(Icons.local_cafe, color: AppColors.primary, size: 50),
-                  const SizedBox(height: 8),
-                  
-                  // Nama Aplikasi Warna Hijau Gelap
-                  Text(
-                    'Sippora',
-                    style: GoogleFonts.poppins(
-                      fontSize: 48,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.primary,
-                      letterSpacing: 1.2,
-                    ),
+          // 2. Logo & Judul di Bagian Atas
+          Positioned(
+            top: screenHeight * 0.12, // Posisi 12% dari atas layar (lebih tinggi)
+            left: 0,
+            right: 0,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.local_cafe, color: AppColors.primary, size: 45),
+                const SizedBox(height: 8),
+                
+                // Teks Sippora dengan Font Baru yang Lebih Keren
+                Text(
+                  'Sippora',
+                  style: GoogleFonts.outfit( // Menggunakan font Outfit
+                    fontSize: 54,
+                    fontWeight: FontWeight.w900, // Sangat tebal (ExtraBold/Black)
+                    color: AppColors.primary,
+                    letterSpacing: 1.5,
                   ),
-                  
-                  // Tagline
-                  Text(
-                    'Good Drink, Good Mood',
-                    style: GoogleFonts.poppins(
-                      fontSize: 16,
-                      color: AppColors.textMain, // Warna teks utama (gelap)
-                      fontWeight: FontWeight.w500,
-                    ),
+                ),
+                
+                Text(
+                  'Good Drink, Good Mood',
+                  style: GoogleFonts.poppins(
+                    fontSize: 16,
+                    color: AppColors.textMain,
+                    fontWeight: FontWeight.w600,
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
 
@@ -81,8 +83,8 @@ class _SplashScreenState extends State<SplashScreen> {
                 'Powered by UMKM Lokal',
                 style: GoogleFonts.poppins(
                   fontSize: 14,
-                  color: AppColors.primary, // Warna hijau agar menyatu
-                  fontWeight: FontWeight.w600,
+                  color: AppColors.primary,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ),
