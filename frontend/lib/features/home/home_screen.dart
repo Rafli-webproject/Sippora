@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:go_router/go_router.dart'; // Wajib ada untuk navigasi
 import '../../core/theme/app_colors.dart';
 import '../../widgets/product_card.dart';
 import 'product_provider.dart';
@@ -54,7 +55,7 @@ class HomeScreen extends ConsumerWidget {
                     width: double.infinity,
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: AppColors.primary, // Warna hijau gelap
+                      color: AppColors.primary,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(
@@ -74,7 +75,7 @@ class HomeScreen extends ConsumerWidget {
                             )
                           ],
                         ),
-                        const Icon(Icons.local_drink, color: Colors.white, size: 80), // Placeholder gambar
+                        const Icon(Icons.local_drink, color: Colors.white, size: 80),
                       ],
                     ),
                   ),
@@ -131,10 +132,18 @@ class HomeScreen extends ConsumerWidget {
                         itemCount: productState.products.length,
                         itemBuilder: (context, index) {
                           final product = productState.products[index];
-                          return ProductCard(
-                            name: product['name'] ?? 'Tanpa Nama',
-                            price: product['price']?.toString() ?? '0',
-                            imageUrl: product['imageUrl'] ?? 'https://via.placeholder.com/150',
+                          
+                          // BUNGKUS DENGAN GESTUREDETECTOR AGAR BISA DIKLIK
+                          return GestureDetector(
+                            onTap: () {
+                              // Pindah ke halaman detail sambil membawa data produk
+                              context.push('/detail', extra: product); 
+                            },
+                            child: ProductCard(
+                              name: product['name'] ?? 'Tanpa Nama',
+                              price: product['price']?.toString() ?? '0',
+                              imageUrl: product['imageUrl'] ?? 'https://via.placeholder.com/150',
+                            ),
                           );
                         },
                       ),
@@ -145,6 +154,7 @@ class HomeScreen extends ConsumerWidget {
           ),
         ),
       ),
+      
       // Bottom Navigation Bar
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
@@ -152,6 +162,12 @@ class HomeScreen extends ConsumerWidget {
         unselectedItemColor: AppColors.textSecondary,
         backgroundColor: AppColors.card,
         currentIndex: 0, // Set indeks Beranda
+        onTap: (index) {
+          // Navigasi jika tombol Pesanan/Keranjang ditekan
+          if (index == 1) {
+            context.push('/cart');
+          }
+        },
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Beranda'),
           BottomNavigationBarItem(icon: Icon(Icons.receipt_long), label: 'Pesanan'),
