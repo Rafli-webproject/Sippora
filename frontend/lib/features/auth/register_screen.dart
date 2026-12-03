@@ -65,7 +65,7 @@ class RegisterScreen extends StatelessWidget {
               CustomButton(
                 text: 'Daftar Sekarang',
                 onPressed: () {
-                  // Logika Register nanti di sini
+                  // Logika Register
                 },
               ),
             ],

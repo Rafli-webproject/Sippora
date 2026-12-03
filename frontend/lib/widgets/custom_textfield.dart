@@ -6,13 +6,16 @@ class CustomTextField extends StatefulWidget {
   final String hintText;
   final IconData icon;
   final bool isPassword;
+  final TextEditingController? controller; // TAMBAHKAN INI
 
   const CustomTextField({
     super.key,
     required this.hintText,
     required this.icon,
     this.isPassword = false,
+    this.controller, // TAMBAHKAN INI
   });
+  // ... sisa kode di dalamnya, pasang controller: widget.controller pada TextField
 
   @override
   State<CustomTextField> createState() => _CustomTextFieldState();
