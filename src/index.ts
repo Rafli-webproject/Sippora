@@ -5,6 +5,8 @@ import dotenv from 'dotenv';
 // Import Routes
 import authRoutes from './routes/auth.routes';
 import productRoutes from './routes/productRoutes'; // Hapus titik di product.routes
+import categoryRoutes from './routes/categoryRoutes';
+import orderRoutes from './routes/orderRoutes';
 
 // Import DB (Memastikan koneksi database terinisialisasi saat server berjalan)
 import './db'; 
@@ -17,6 +19,9 @@ const PORT = process.env.PORT || 5000;
 // Middleware Global
 app.use(cors());
 app.use(express.json()); // Agar Express bisa membaca request body berformat JSON
+app.use('/api/categories', categoryRoutes);
+app.use('/api/orders', orderRoutes);
+
 
 // --- DAFTAR ENDPOINT (ROUTES) ---
 
