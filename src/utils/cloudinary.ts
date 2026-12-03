@@ -21,5 +21,5 @@ const storage = new CloudinaryStorage({
 
 export const upload = multer({ 
   storage: storage,
-  limits: { fileSize: 2 * 1024 * 1024 } // Maksimal 2MB sesuai standar
+  limits: { fileSize: 5 * 1024 * 1024 } // Maksimal 2MB sesuai standar
 });

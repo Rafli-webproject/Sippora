@@ -32,7 +32,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final success = await ref.read(authProvider.notifier).login(email, password);
     
     if (success) {
-      if (mounted) context.go('/home'); 
+      if (mounted) context.go('/home');
     } else {
       if (mounted) {
         final error = ref.read(authProvider).errorMessage;
@@ -56,59 +56,73 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 40.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const SizedBox(height: 40),
-              const Icon(Icons.local_cafe, color: AppColors.primary, size: 60),
-              const SizedBox(height: 16),
-              Text('Selamat Datang!', style: GoogleFonts.outfit(fontSize: 28, fontWeight: FontWeight.bold, color: AppColors.textMain)),
-              const SizedBox(height: 8),
-              Text('Nikmati minuman favoritmu dengan mudah & cepat', textAlign: TextAlign.center, style: GoogleFonts.poppins(fontSize: 14, color: AppColors.textSecondary)),
-              const SizedBox(height: 40),
-              
-              CustomTextField(
-                hintText: 'Email atau No. HP',
-                icon: Icons.email_outlined,
-                controller: _emailController,
-              ),
-              const SizedBox(height: 16),
-              CustomTextField(
-                hintText: 'Password',
-                icon: Icons.lock_outline,
-                isPassword: true,
-                controller: _passwordController,
-              ),
-              const SizedBox(height: 12),
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () {},
-                  child: Text('Lupa Password?', style: GoogleFonts.poppins(color: AppColors.primary, fontWeight: FontWeight.w600)),
-                ),
-              ),
-              const SizedBox(height: 24),
-
-              authState.isLoading 
-                  ? const CircularProgressIndicator(color: AppColors.primary)
-                  : CustomButton(text: 'Masuk', onPressed: _handleLogin),
-              
-              const SizedBox(height: 16),
-              OutlinedButton(
-                onPressed: () => context.go('/register'),
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size(double.infinity, 55),
-                  side: const BorderSide(color: AppColors.primary, width: 2),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-                ),
-                child: Text('Daftar', style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.primary)),
-              ),
-            ],
+      body: Stack(
+        children: [
+          // 1. Background Image
+          Positioned.fill(
+            child: Image.asset(
+              'assets/images/bg_auth.png',
+              fit: BoxFit.cover,
+            ),
           ),
-        ),
+          
+          // 2. Konten Utama
+          SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 40.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const SizedBox(height: 20),
+                  const Icon(Icons.local_cafe, color: AppColors.primary, size: 60),
+                  const SizedBox(height: 16),
+                  Text('Selamat Datang!', style: GoogleFonts.outfit(fontSize: 32, fontWeight: FontWeight.bold, color: AppColors.primary)),
+                  const SizedBox(height: 8),
+                  Text('Nikmati minuman favoritmu dengan mudah & cepat', textAlign: TextAlign.center, style: GoogleFonts.poppins(fontSize: 14, color: AppColors.textMain)),
+                  const SizedBox(height: 40),
+                  
+                  CustomTextField(
+                    hintText: 'Email atau No. HP',
+                    icon: Icons.email_outlined,
+                    controller: _emailController,
+                  ),
+                  const SizedBox(height: 16),
+                  CustomTextField(
+                    hintText: 'Password',
+                    icon: Icons.lock_outline,
+                    isPassword: true,
+                    controller: _passwordController,
+                  ),
+                  const SizedBox(height: 12),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: () {},
+                      child: Text('Lupa Password?', style: GoogleFonts.poppins(color: AppColors.primary, fontWeight: FontWeight.w600)),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+
+                  authState.isLoading 
+                      ? const CircularProgressIndicator(color: AppColors.primary)
+                      : CustomButton(text: 'Masuk', onPressed: _handleLogin),
+                  
+                  const SizedBox(height: 16),
+                  OutlinedButton(
+                    onPressed: () => context.go('/register'),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(double.infinity, 55),
+                      side: const BorderSide(color: AppColors.primary, width: 2),
+                      backgroundColor: Colors.white.withOpacity(0.8), // Sedikit transparan
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                    ),
+                    child: Text('Daftar', style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.primary)),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

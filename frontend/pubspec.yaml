@@ -32,3 +32,4 @@ flutter:
 
   assets:
     - assets/images/splash_screen.png
+    - assets/images/bg_auth.png
