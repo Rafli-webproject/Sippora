@@ -100,7 +100,7 @@ class CartScreen extends ConsumerWidget {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
               ),
               onPressed: () {
-                // Lanjut ke Checkout (Step berikutnya)
+                context.push('/checkout'); // Arahkan ke Checkout
               },
               child: Text('Checkout', style: GoogleFonts.poppins(fontWeight: FontWeight.bold, color: Colors.white)),
             )
